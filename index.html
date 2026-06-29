@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NÉON CLASH — Arène de Combat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-root">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- DOM overlays (menus) drawn above the canvas. NC.UI shows/hides these. -->
+  <div id="overlay">
+
+    <!-- MAIN MENU -->
+    <section class="screen" data-screen="menu">
+      <h1 class="logo">NÉON<span>CLASH</span></h1>
+      <p class="tagline">Arène de combat · temps réel</p>
+      <nav class="menu-list">
+        <button class="menu-btn" data-action="solo">Solo vs IA</button>
+        <button class="menu-btn" data-action="local">2 joueurs (local)</button>
+        <button class="menu-btn" data-action="online">En ligne (P2P)</button>
+        <button class="menu-btn" data-action="howto">Comment jouer</button>
+        <button class="menu-btn" data-action="options">Options</button>
+      </nav>
+      <p class="hint">Astuce : manette compatible · plein écran recommandé</p>
+    </section>
+
+    <!-- DIFFICULTY (solo) -->
+    <section class="screen" data-screen="difficulty" hidden>
+      <h2>Difficulté</h2>
+      <nav class="menu-list">
+        <button class="menu-btn" data-diff="0">Recrue</button>
+        <button class="menu-btn" data-diff="1">Vétéran</button>
+        <button class="menu-btn" data-diff="2">Champion</button>
+        <button class="menu-btn" data-diff="3">Légende</button>
+      </nav>
+      <button class="menu-btn ghost" data-action="back">Retour</button>
+    </section>
+
+    <!-- CHARACTER SELECT -->
+    <section class="screen" data-screen="select" hidden>
+      <h2>Choisis ton combattant</h2>
+      <div class="select-grid" id="char-grid"><!-- filled by NC.UI --></div>
+      <div class="select-info">
+        <div class="select-portrait" id="select-portrait"></div>
+        <div class="select-stats" id="select-stats"></div>
+      </div>
+      <div class="select-prompts">
+        <span id="select-p1">P1 : choisis…</span>
+        <span id="select-p2"></span>
+      </div>
+      <button class="menu-btn ghost" data-action="back">Retour</button>
+    </section>
+
+    <!-- OPTIONS -->
+    <section class="screen" data-screen="options" hidden>
+      <h2>Options</h2>
+      <div class="opt-row"><label>Volume musique</label><input type="range" id="opt-music" min="0" max="100" value="55"></div>
+      <div class="opt-row"><label>Volume effets</label><input type="range" id="opt-sfx" min="0" max="100" value="80"></div>
+      <div class="opt-row"><label>Secousse écran</label><input type="checkbox" id="opt-shake" checked></div>
+      <div class="opt-row"><label>Durée des manches</label>
+        <select id="opt-time"><option value="30">30s</option><option value="60" selected>60s</option><option value="99">99s</option></select>
+      </div>
+      <div class="opt-row"><label>Manches à gagner</label>
+        <select id="opt-rounds"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select>
+      </div>
+      <button class="menu-btn ghost" data-action="back">Retour</button>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section class="screen" data-screen="howto" hidden>
+      <h2>Comment jouer</h2>
+      <div class="howto-cols">
+        <div>
+          <h3>Joueur 1</h3>
+          <ul class="keys">
+            <li><b>A / D</b> Avancer / Reculer</li>
+            <li><b>W</b> Sauter · <b>S</b> S'accroupir</li>
+            <li><b>Reculer</b> = Garde (S+Reculer = garde basse)</li>
+            <li><b>F</b> Poing léger · <b>G</b> Poing lourd</li>
+            <li><b>H</b> Pied · <b>T</b> Spécial</li>
+            <li><b>Spécial</b> jauge pleine = SUPER</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Joueur 2</h3>
+          <ul class="keys">
+            <li><b>← / →</b> Avancer / Reculer</li>
+            <li><b>↑</b> Sauter · <b>↓</b> S'accroupir</li>
+            <li><b>1 / 2</b> (ou L/O) Léger / Lourd</li>
+            <li><b>3 / 5</b> (ou P/U) Pied / Spécial</li>
+          </ul>
+          <h3>Manette</h3>
+          <ul class="keys">
+            <li>Stick/croix : déplacement</li>
+            <li>A/B/X/Y : attaques · gâchette : spécial</li>
+          </ul>
+        </div>
+      </div>
+      <button class="menu-btn ghost" data-action="back">Retour</button>
+    </section>
+
+    <!-- ONLINE LOBBY -->
+    <section class="screen" data-screen="online" hidden>
+      <h2>En ligne (P2P · expérimental)</h2>
+      <p class="hint">Sans serveur : échangez les codes par message/chat. L'hôte choisit P1.</p>
+      <div class="online-cols">
+        <div>
+          <h3>Héberger</h3>
+          <button class="menu-btn" data-net="host">Créer une partie</button>
+          <textarea id="net-offer" placeholder="Votre code d'invitation apparaîtra ici…" readonly></textarea>
+          <h4>Collez la réponse de l'invité :</h4>
+          <textarea id="net-answer-in" placeholder="Code réponse de l'invité…"></textarea>
+          <button class="menu-btn" data-net="accept-answer">Connecter</button>
+        </div>
+        <div>
+          <h3>Rejoindre</h3>
+          <h4>Collez le code de l'hôte :</h4>
+          <textarea id="net-offer-in" placeholder="Code d'invitation de l'hôte…"></textarea>
+          <button class="menu-btn" data-net="join">Générer la réponse</button>
+          <textarea id="net-answer" placeholder="Votre code réponse apparaîtra ici…" readonly></textarea>
+        </div>
+      </div>
+      <p class="net-status" id="net-status">Hors ligne</p>
+      <button class="menu-btn ghost" data-action="back">Retour</button>
+    </section>
+
+    <!-- PAUSE -->
+    <section class="screen overlay-dim" data-screen="pause" hidden>
+      <h2>Pause</h2>
+      <nav class="menu-list">
+        <button class="menu-btn" data-action="resume">Reprendre</button>
+        <button class="menu-btn" data-action="rematch">Recommencer</button>
+        <button class="menu-btn" data-action="quit">Quitter au menu</button>
+      </nav>
+    </section>
+
+    <!-- MATCH RESULT -->
+    <section class="screen overlay-dim" data-screen="result" hidden>
+      <h2 id="result-title">VICTOIRE</h2>
+      <p id="result-sub"></p>
+      <nav class="menu-list">
+        <button class="menu-btn" data-action="rematch">Revanche</button>
+        <button class="menu-btn" data-action="quit">Menu principal</button>
+      </nav>
+    </section>
+
+    <!-- LOADING -->
+    <section class="screen" data-screen="loading" hidden>
+      <h2 class="pulse">Chargement…</h2>
+    </section>
+  </div>
+
+  <!-- Mobile touch controls (NC.Input wires these up; hidden on non-touch) -->
+  <div id="touch-controls" hidden>
+    <div class="pad-left">
+      <button class="tbtn" data-touch="left">◀</button>
+      <button class="tbtn" data-touch="down">▼</button>
+      <button class="tbtn" data-touch="right">▶</button>
+      <button class="tbtn tjump" data-touch="up">▲</button>
+    </div>
+    <div class="pad-right">
+      <button class="tbtn atk" data-touch="light">P</button>
+      <button class="tbtn atk" data-touch="heavy">PP</button>
+      <button class="tbtn atk" data-touch="kick">K</button>
+      <button class="tbtn atk sp" data-touch="special">SP</button>
+    </div>
+    <button class="tbtn tpause" data-touch="pause">≡</button>
+  </div>
+
+  <div id="rotate-hint">↻ Tourne ton appareil en paysage</div>
+</div>
+
+<!-- Scripts loaded in dependency order (classic scripts: run from file:// with no server) -->
+<script src="js/data.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/net.js"></script>
+<script src="js/fighter.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
