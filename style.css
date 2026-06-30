@@ -87,6 +87,21 @@ select{font:inherit;background:#0c1226;color:#fff;border:1px solid var(--neon);b
 .keys{list-style:none;line-height:1.9;font-size:15px}
 .keys b{display:inline-block;min-width:64px;color:var(--neon3);text-shadow:0 0 10px rgba(255,230,0,.5)}
 
+/* ---- Pre-fight tutorial (keyboard vs touch swapped via body.is-touch) ---- */
+.tut-touch{display:none}
+body.is-touch .tut-keyboard{display:none}
+body.is-touch .tut-touch{display:block}
+.tut-touch-grid{display:flex;gap:34px;flex-wrap:wrap;justify-content:center;text-align:left;
+  font-size:clamp(14px,2vw,18px);line-height:2.1}
+.tut-pad-demo{display:flex;flex-direction:column;gap:6px}
+.tk{display:inline-block;min-width:52px;height:40px;line-height:36px;text-align:center;
+  border:2px solid rgba(255,255,255,.4);border-radius:10px;margin-right:10px;font-weight:800;
+  background:rgba(255,255,255,.08);padding:0 10px;vertical-align:middle}
+.tk.atk{border-color:var(--p1);color:#ffd}
+.tk.sp{border-color:var(--neon2);box-shadow:0 0 12px var(--neon2);color:#fff}
+.tut-go-hint{margin-top:2px}
+body.is-touch .tut-go-hint{display:none}
+
 /* ---- Online ---- */
 .online-cols{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;text-align:left;max-width:900px}
 .online-cols>div{flex:1;min-width:280px}

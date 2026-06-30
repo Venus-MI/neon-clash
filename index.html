@@ -102,6 +102,67 @@
       <button class="menu-btn ghost" data-action="back">Retour</button>
     </section>
 
+    <!-- PRE-FIGHT TUTORIAL (shown at match start; adapts to keyboard vs touch) -->
+    <section class="screen overlay-dim" data-screen="tutorial" hidden>
+      <h2>Prêt au combat ?</h2>
+      <p class="hint">Rappel express des commandes — puis fonce !</p>
+
+      <!-- Keyboard / gamepad variant -->
+      <div class="tut-keyboard">
+        <div class="howto-cols">
+          <div>
+            <h3 id="tut-p1-title">Clavier</h3>
+            <ul class="keys">
+              <li><b>A / D</b> Avancer / Reculer</li>
+              <li><b>W / S</b> Sauter / S'accroupir</li>
+              <li><b>Reculer</b> Garde (S = garde basse)</li>
+              <li><b>F / G</b> Poing léger / lourd</li>
+              <li><b>H / T</b> Pied / Spécial</li>
+              <li><b>T</b> (jauge pleine) = SUPER</li>
+            </ul>
+          </div>
+          <div id="tut-p2" hidden>
+            <h3>Joueur 2 — Flèches</h3>
+            <ul class="keys">
+              <li><b>← / →</b> Avancer / Reculer</li>
+              <li><b>↑ / ↓</b> Sauter / S'accroupir</li>
+              <li><b>1 / 2</b> Léger / Lourd</li>
+              <li><b>3 / 5</b> Pied / Spécial</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Manette</h3>
+            <ul class="keys">
+              <li>Stick / croix : déplacement</li>
+              <li>A · B · X · Y : attaques</li>
+              <li>Gâchette : spécial / super</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Touch (tablet / phone) variant -->
+      <div class="tut-touch">
+        <div class="tut-touch-grid">
+          <div class="tut-pad-demo">
+            <div><span class="tk">◀ ▶</span> Se déplacer</div>
+            <div><span class="tk">▲</span> Sauter</div>
+            <div><span class="tk">▼</span> S'accroupir / garde basse</div>
+          </div>
+          <div class="tut-pad-demo">
+            <div><span class="tk atk">P</span> Poing léger</div>
+            <div><span class="tk atk">PP</span> Poing lourd</div>
+            <div><span class="tk atk">K</span> Pied</div>
+            <div><span class="tk sp">SP</span> Spécial / Super</div>
+          </div>
+        </div>
+        <p class="hint">Reculer = garde · <b>≡</b> en haut à droite = pause · tiens l'appareil en paysage.</p>
+      </div>
+
+      <button class="menu-btn" data-action="tut-start">⚔ Combattre !</button>
+      <p class="hint tut-go-hint">Entrée · Espace · ou tape « Combattre »</p>
+    </section>
+
     <!-- ONLINE LOBBY -->
     <section class="screen" data-screen="online" hidden>
       <h2>En ligne (P2P · expérimental)</h2>

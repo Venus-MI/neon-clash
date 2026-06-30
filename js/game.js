@@ -80,7 +80,28 @@
     beginMode(mode) { this.mode = mode; },
     setDifficulty(d) { this.difficulty = d; },
 
+    // Gate every fresh match (solo/local) behind a quick controls tutorial.
+    // Skipped for rematches (opts.skipTutorial) and online (timing must stay in sync).
     startMatch(opts) {
+      const mode = opts.mode || this.mode;
+      if (!opts.skipTutorial && mode !== 'online' && NC.UI && NC.UI.showTutorial) {
+        this._pendingStart = opts;
+        this.app = 'tutorial'; this.paused = false;
+        this.fighters = []; this.projectiles = [];
+        document.body.classList.add('in-fight');
+        NC.UI.showTutorial(mode);
+        return;
+      }
+      this._doStartMatch(opts);
+    },
+
+    dismissTutorial() {
+      if (this.app !== 'tutorial') return;
+      const opts = this._pendingStart; this._pendingStart = null;
+      if (opts) this._doStartMatch(opts); else this.quitToMenu();
+    },
+
+    _doStartMatch(opts) {
       this.mode = opts.mode || this.mode;
       this.difficulty = (opts.difficulty != null) ? opts.difficulty : this.difficulty;
       this.stage = opts.stage || NC.pick(NC.STAGES);
@@ -405,7 +426,7 @@
       if (NC.UI) NC.UI.showScreen(null);
       const chars = [this.fighters[0].char.id, this.fighters[1].char.id];
       this.startMatch({ mode: this.mode, difficulty: this.difficulty, stage: this.stage,
-        chars: chars, roundsToWin: this.roundsToWin, roundTime: this.roundTime });
+        chars: chars, roundsToWin: this.roundsToWin, roundTime: this.roundTime, skipTutorial: true });
     },
     quitToMenu() {
       this.paused = false; this.app = 'menu';

@@ -52,12 +52,24 @@
         case 'local': this.game.beginMode('local'); this._beginSelect('local'); break;
         case 'online': this.game.beginMode('online'); this.showScreen('online'); break;
         case 'howto': this.showScreen('howto'); break;
+        case 'tut-start': this.game.dismissTutorial(); break;
         case 'options': this.showScreen('options'); break;
         case 'back': this.showScreen('menu'); break;
         case 'resume': this.game.resume(); break;
         case 'rematch': this.game.rematch(); break;
         case 'quit': this.game.quitToMenu(); break;
       }
+    },
+
+    /* ---------- pre-fight tutorial ---------- */
+    showTutorial(mode) {
+      const touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      document.body.classList.toggle('is-touch', touch);
+      const p2 = document.getElementById('tut-p2');
+      if (p2) p2.hidden = (mode !== 'local');
+      const p1 = document.getElementById('tut-p1-title');
+      if (p1) p1.textContent = (mode === 'local') ? 'Joueur 1 — Clavier' : 'Clavier';
+      this.showScreen('tutorial');
     },
 
     /* ---------- character select ---------- */
@@ -215,6 +227,7 @@
         if (NC.KEYS.system.confirm.includes(sysCode)) { items[self.focusIdx] && items[self.focusIdx].click(); return; }
         if (NC.KEYS.system.back.includes(sysCode)) {
           if (self.screen === 'pause') self.game.resume();
+          else if (self.screen === 'tutorial') self.game.quitToMenu();
           else if (['difficulty', 'select', 'options', 'howto', 'online'].includes(self.screen)) self.showScreen('menu');
           return;
         }
