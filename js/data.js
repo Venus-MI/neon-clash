@@ -100,6 +100,54 @@
         w: 70, h: 110, type: 'projectile', flash: '#c08bff' },
       stats: { puissance: 0.55, vitesse: 0.7, portée: 1.0, vie: 0.5 },
       bio: "Zoneuse. Contrôle l'espace à distance avec ses traits d'ombre."
+    },
+    {
+      id: 'ronin', name: 'Ronin', subtitle: 'Lame errante',
+      colA: '#8fa3c8', colB: '#ff3b5c', glow: '#e0e8ff',
+      maxHealth: 98, walkSpeed: 4.0, backSpeed: 3.2, jumpForce: 15.5, weight: 0.95, powerMul: 1.05,
+      weapon: 'katana', reachMul: 1.32,
+      special: { type: 'projectile', name: 'Onde tranchante', damage: 9, speed: 9.5, life: 70,
+        startup: 11, recovery: 24, meterGain: 10, hits: 1, w: 38, h: 46, arc: 0 },
+      super: { name: 'Mille Coupes', damage: 6, hits: 4, speed: 11, life: 60, startup: 14, recovery: 40,
+        w: 60, h: 70, type: 'projectile', flash: '#ff3b5c' },
+      stats: { puissance: 0.7, vitesse: 0.8, portée: 0.95, vie: 0.55 },
+      bio: "Sabreur précis. Sa portée de katana punit toute approche."
+    },
+    {
+      id: 'vael', name: 'Vael', subtitle: 'Garde-faux',
+      colA: '#1fd6c0', colB: '#aaffec', glow: '#5fffe0',
+      maxHealth: 92, walkSpeed: 3.6, backSpeed: 3.0, jumpForce: 15.0, weight: 0.92, powerMul: 1.0,
+      weapon: 'glaive', reachMul: 1.45,
+      special: { type: 'dash', name: 'Percée éclair', damage: 13, speed: 14, life: 18,
+        startup: 9, recovery: 24, meterGain: 11, armor: 0, hitstun: 22, knockback: 9 },
+      super: { name: 'Tourbillon', damage: 22, hits: 1, type: 'shock', startup: 14, recovery: 42,
+        range: 300, knockback: 13, flash: '#5fffe0' },
+      stats: { puissance: 0.6, vitesse: 0.75, portée: 1.0, vie: 0.5 },
+      bio: "Allonge maximale. Tient l'adversaire au bout de son glaive."
+    },
+    {
+      id: 'cobalt', name: 'Cobalt', subtitle: 'Tireur',
+      colA: '#2e6bff', colB: '#9bd0ff', glow: '#5fa0ff',
+      maxHealth: 88, walkSpeed: 4.1, backSpeed: 3.6, jumpForce: 15.5, weight: 0.88, powerMul: 0.95,
+      weapon: 'gun', reachMul: 1.0,
+      special: { type: 'projectile', name: 'Tir perforant', damage: 7, speed: 13, life: 100,
+        startup: 9, recovery: 20, meterGain: 9, hits: 1, w: 22, h: 12, arc: 0 },
+      super: { name: 'Salve plasma', damage: 5, hits: 5, speed: 12, life: 90, startup: 13, recovery: 38,
+        w: 28, h: 18, type: 'projectile', flash: '#5fa0ff' },
+      stats: { puissance: 0.5, vitesse: 0.85, portée: 0.9, vie: 0.45 },
+      bio: "Mitraille à distance. Garde l'adversaire sous pression de balles."
+    },
+    {
+      id: 'brutus', name: 'Brutus', subtitle: 'Briseur',
+      colA: '#b5651d', colB: '#ffd089', glow: '#ff9a3c',
+      maxHealth: 128, walkSpeed: 2.8, backSpeed: 2.3, jumpForce: 13.5, weight: 1.3, powerMul: 1.28,
+      weapon: 'hammer', reachMul: 1.22,
+      special: { type: 'dash', name: 'Charge écrasante', damage: 15, speed: 11, life: 22,
+        startup: 12, recovery: 28, meterGain: 12, armor: 1, hitstun: 24, knockback: 12 },
+      super: { name: 'Onde de choc', damage: 24, hits: 1, type: 'shock', startup: 18, recovery: 46,
+        range: 340, knockback: 14, flash: '#ff9a3c' },
+      stats: { puissance: 1.0, vitesse: 0.3, portée: 0.7, vie: 0.95 },
+      bio: "Marteau de guerre. Lent, blindé, et chaque coup fait trembler l'arène."
     }
   ];
 
@@ -118,8 +166,10 @@
    * action -> list of KeyboardEvent.code. Multiple codes per action for laptop friendliness. */
   NC.KEYS = {
     p1: {
-      left: ['KeyA'], right: ['KeyD'], up: ['KeyW'], down: ['KeyS'],
-      light: ['KeyF'], heavy: ['KeyG'], kick: ['KeyH'], special: ['KeyT']
+      // AZERTY labels: Z=avancer Q=reculer V=sauter S=accroupir D=poing E=pied Espace=super.
+      // Codes are physical (US-QWERTY) positions: AZERTY "Z"->KeyW, "Q"->KeyA.
+      left: ['KeyA'], right: ['KeyW'], up: ['KeyV'], down: ['KeyS'],
+      light: ['KeyD'], heavy: ['KeyF'], kick: ['KeyE'], special: ['Space']
     },
     p2: {
       left: ['ArrowLeft'], right: ['ArrowRight'], up: ['ArrowUp'], down: ['ArrowDown'],

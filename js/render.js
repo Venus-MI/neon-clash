@@ -352,6 +352,70 @@
     ctx.fillStyle = hg;
     ctx.beginPath(); ctx.arc(head.x, head.y, p.headR, 0, TAU); ctx.fill();
 
+    // held weapon (drawn last so it reads on top), follows the lead forearm
+    if (f.char.weapon && st !== 'ko') {
+      drawWeapon(ctx, f.char.weapon, lEl, lHa, colA, colB, glow, flash, phase === 'active');
+    }
+
+    ctx.restore();
+  }
+
+  // Draw a weapon extending from the lead hand along the forearm direction.
+  // lEl/lHa are world-space lead elbow/hand; the blade points hand-ward and beyond.
+  function drawWeapon(ctx, type, lEl, lHa, colA, colB, glow, flash, hot) {
+    let vx = lHa.x - lEl.x, vy = lHa.y - lEl.y;
+    const len = Math.hypot(vx, vy) || 1;
+    vx /= len; vy /= len;                 // forearm unit (forward)
+    const px = -vy, py = vx;              // perpendicular
+    const metal = flash ? '#ffffff' : '#eef4ff';
+    const accent = flash ? '#ffffff' : colB;
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowColor = flash ? '#ffffff' : glow;
+    ctx.shadowBlur = hot ? 22 : 12;
+    const tip = (L) => ({ x: lHa.x + vx * L, y: lHa.y + vy * L });
+
+    if (type === 'katana') {
+      const t = tip(66);
+      ctx.strokeStyle = '#23304d'; ctx.lineWidth = 6;        // guard
+      ctx.beginPath(); ctx.moveTo(lHa.x + px * 7, lHa.y + py * 7); ctx.lineTo(lHa.x - px * 7, lHa.y - py * 7); ctx.stroke();
+      ctx.strokeStyle = metal; ctx.lineWidth = 6;            // blade
+      ctx.beginPath(); ctx.moveTo(lHa.x, lHa.y); ctx.lineTo(t.x, t.y); ctx.stroke();
+      ctx.strokeStyle = accent; ctx.lineWidth = 2;           // edge glow
+      ctx.beginPath(); ctx.moveTo(lHa.x, lHa.y); ctx.lineTo(t.x, t.y); ctx.stroke();
+    } else if (type === 'glaive') {
+      const mid = tip(78), t = tip(104);
+      ctx.strokeStyle = '#3a2f22'; ctx.lineWidth = 5;        // shaft
+      ctx.beginPath(); ctx.moveTo(lHa.x - vx * 26, lHa.y - vy * 26); ctx.lineTo(mid.x, mid.y); ctx.stroke();
+      ctx.fillStyle = metal;                                  // blade head
+      ctx.beginPath();
+      ctx.moveTo(mid.x + px * 9, mid.y + py * 9);
+      ctx.lineTo(t.x, t.y);
+      ctx.lineTo(mid.x - px * 4, mid.y - py * 4);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.stroke();
+    } else if (type === 'gun') {
+      const t = tip(28);
+      ctx.strokeStyle = '#2b3344'; ctx.lineWidth = 9;        // body
+      ctx.beginPath(); ctx.moveTo(lHa.x, lHa.y); ctx.lineTo(t.x, t.y); ctx.stroke();
+      ctx.strokeStyle = metal; ctx.lineWidth = 4;            // barrel highlight
+      ctx.beginPath(); ctx.moveTo(lHa.x, lHa.y); ctx.lineTo(t.x, t.y); ctx.stroke();
+      ctx.fillStyle = hot ? '#fff' : accent;                 // muzzle
+      ctx.beginPath(); ctx.arc(t.x, t.y, hot ? 6 : 3, 0, TAU); ctx.fill();
+    } else if (type === 'hammer') {
+      const h = tip(44);                                      // haft end
+      ctx.strokeStyle = '#3a2f22'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(lHa.x, lHa.y); ctx.lineTo(h.x, h.y); ctx.stroke();
+      ctx.fillStyle = metal;                                  // square head
+      const a = 14, b = 9;
+      ctx.beginPath();
+      ctx.moveTo(h.x + px * a + vx * b, h.y + py * a + vy * b);
+      ctx.lineTo(h.x - px * a + vx * b, h.y - py * a + vy * b);
+      ctx.lineTo(h.x - px * a - vx * b, h.y - py * a - vy * b);
+      ctx.lineTo(h.x + px * a - vx * b, h.y + py * a - vy * b);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.stroke();
+    }
     ctx.restore();
   }
 

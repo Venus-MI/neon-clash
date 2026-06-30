@@ -23,16 +23,18 @@ Aucune installation. Fonctionne hors-ligne. Navigateurs récents (Chrome, Edge, 
 
 ## ⌨️ Commandes
 
+Joueur 1 = clavier **AZERTY** (touches affichées ci-dessous).
+
 | Action            | Joueur 1        | Joueur 2                  |
 |-------------------|-----------------|---------------------------|
-| Avancer / Reculer | `A` / `D`       | `←` / `→`                 |
-| Sauter            | `W`             | `↑`                       |
+| Avancer / Reculer | `Z` / `Q`       | `←` / `→`                 |
+| Sauter            | `V`             | `↑`                       |
 | S'accroupir       | `S`             | `↓`                       |
-| **Garde**         | tenir *Reculer* (+ `S` = garde basse) | idem |
-| Poing léger       | `F`             | `1` (pavé num.) ou `L`    |
-| Poing lourd       | `G`             | `2` ou `O`                |
-| Pied              | `H`             | `3` ou `P`                |
-| Spécial           | `T`             | `5` ou `U`                |
+| **Garde**         | tenir *Reculer* (`Q`) (+ `S` = garde basse) | idem |
+| Poing léger       | `D`             | `1` (pavé num.) ou `L`    |
+| Poing lourd       | `F`             | `2` ou `O`                |
+| Pied              | `E`             | `3` ou `P`                |
+| Spécial / Super   | `Espace`        | `5` ou `U`                |
 | Pause             | `Échap`         | `Échap`                   |
 
 - **Spécial avec la jauge pleine = SUPER** (consomme 100 % de jauge).
@@ -57,6 +59,13 @@ Aucune installation. Fonctionne hors-ligne. Navigateurs récents (Chrome, Edge, 
 | **Titan** | Tank lourd       | Charge d'épaule (armure) | Séisme |
 | **Volt**  | Vitesse / téléport | Ruée foudroyante | Tempête      |
 | **Nyx**   | Zoneuse à distance | Trait d'ombre    | Faille du Vide |
+| **Ronin** 🗡️ | Katana, grande portée | Onde tranchante | Mille Coupes |
+| **Vael** 🔱 | Glaive, allonge max | Percée éclair | Tourbillon |
+| **Cobalt** 🔫 | Tireur à distance | Tir perforant | Salve plasma |
+| **Brutus** 🔨 | Marteau lourd blindé | Charge écrasante | Onde de choc |
+
+> Les 4 nouveaux **portent une arme** (rendue à l'écran) : `reachMul` allonge réellement
+> la portée de leurs coups normaux, pas seulement le visuel.
 
 ## 🛠️ Architecture (sans framework)
 

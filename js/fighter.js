@@ -60,7 +60,10 @@
     if (!inActive) return null;
     if (m.kind === 'normal') {
       const hb = m.hitbox;
-      return { x: this.x + this.facing * hb.dx - hb.w / 2, y: this.y + hb.dy - hb.h / 2, w: hb.w, h: hb.h, move: m };
+      // Weapon users reach further: scale the forward offset + width by the character's reachMul.
+      const rm = this.char.reachMul || 1;
+      const w = hb.w * rm, dx = hb.dx * rm;
+      return { x: this.x + this.facing * dx - w / 2, y: this.y + hb.dy - hb.h / 2, w: w, h: hb.h, move: m };
     }
     if (m.kind === 'special' && m.dash) {
       const h = this._height();
